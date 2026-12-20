@@ -165,10 +165,17 @@
   <div class="wrap">
     <span class="eyebrow rv">Projects</span>
     <h2 id="proj-h" class="rv">Things I have built</h2>
-    <p class="lede rv">20 open-source projects on GitHub plus earlier work, mostly Python: performance testing, LLM reliability, privacy, and practical tools. Every number below comes from a real run described in that project's README.</p>
+    <p class="lede rv">21 open-source projects on GitHub plus earlier work, mostly Python: performance testing, LLM reliability, privacy, and practical tools. Every number below comes from a real run described in that project's README.</p>
     <div class="filters rv" role="group" aria-label="Filter projects"><button type="button" class="fchip" data-f="all" aria-pressed="true">All</button><button type="button" class="fchip" data-f="perf" aria-pressed="false">Systems &amp; reliability</button><button type="button" class="fchip" data-f="llm" aria-pressed="false">LLM reliability</button><button type="button" class="fchip" data-f="sec" aria-pressed="false">Security &amp; privacy</button><button type="button" class="fchip" data-f="tools" aria-pressed="false">Practical tools</button><button type="button" class="fchip" data-f="early" aria-pressed="false">Earlier work</button></div>
     <p class="fcount" id="fcount" aria-live="polite"></p>
     <div class="pgrid" id="pgrid">
+      <article class="pcard feat" data-cat="perf">
+        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></div><span>Systems &amp; reliability</span></div>
+        <h3>raftkv</h3>
+        <div class="stack">Python · asyncio · Raft · TCP transport · no dependencies</div>
+        <p>A replicated key-value store built on the Raft consensus algorithm from the paper, with a deterministic fault simulator and a linearizability checker written from scratch that proves every test run gave correct answers.</p>
+        <p class="proof"><span>Result</span>Ran 2,000 random fault scenarios (about 400,000 operations, 132,922 injected crashes, partitions and lost messages) with 0 correctness violations, while the same checker caught 4 deliberately planted bugs. Real 3-node cluster: 5,528 writes/s; new leader elected in 273 ms (median) after a kill.</p><a class="clink" href="https://github.com/IamSaketKukatkar/raftkv" target="_blank" rel="noopener noreferrer" aria-label="raftkv source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </article>
       <article class="pcard feat" data-cat="perf">
         <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14 16 9"/><path d="M4 18a9 9 0 1 1 16 0"/></svg></div><span>Systems &amp; reliability</span></div>
         <h3>PerfGate</h3>
