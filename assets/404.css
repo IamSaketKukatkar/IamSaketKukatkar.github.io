@@ -1,0 +1,6 @@
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0D1117;color:#F0F3FA;font:16px/1.6 system-ui,-apple-system,sans-serif;text-align:center;padding:24px}
+.code{font:600 64px/1 ui-monospace,monospace;color:#A5B4FC;margin:0 0 12px}
+h1{font-size:24px;margin:0 0 6px}
+p{color:#A9B4C7;margin:0 0 20px}
+a{color:#15172B;background:#A5B4FC;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600}
+a:focus-visible{outline:2px solid #F0F3FA;outline-offset:3px}

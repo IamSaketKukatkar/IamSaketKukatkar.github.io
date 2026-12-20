@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /assets/Saket_Kukatkar_Resume.pdf
+Sitemap: https://iamsaketkukatkar.github.io/sitemap.xml
