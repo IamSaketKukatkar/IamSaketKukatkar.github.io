@@ -253,5 +253,12 @@ footer nav{display:flex;gap:18px}
 .has-scene footer{background:rgba(13,17,23,.7)}
 .scene-toggle{position:fixed}
 .thoughts{position:fixed;z-index:-1}
-.thoughts span{transition:color .4s ease,border-color .4s ease}
-.thoughts span.on{color:var(--accent);border-color:var(--border-hover)}
+.thoughts span{font-size:14px;padding:6px 14px;color:var(--accent);border-color:var(--border-hover)}
+
+/* scroll tour: an empty screen before each section, where the brain turns and flies into that section's node */
+.tour main>section[id]{margin-top:100vh}
+.tour main>section[id]>.wrap{opacity:0;transform:translateY(28px) scale(.97);transition:opacity .55s ease,transform .55s ease}
+.tour main>section[id].open>.wrap{opacity:1;transform:none}
+.tour main>section.alt{background:transparent;transition:background .55s ease}
+.tour main>section.alt.open{background:rgba(17,23,34,.62)}
+@media (max-width:900px){.thoughts span{font-size:12.5px;padding:5px 11px}}

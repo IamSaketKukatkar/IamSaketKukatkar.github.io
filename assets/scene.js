@@ -1,6 +1,6 @@
-// A brain made of points. As the page scrolls, each region of the brain
-// travels out to its own "thought" and the points become a network whose
-// nodes are the sections of this page and the things I work on.
+// A brain made of points, with one glowing node for each section of the page.
+// Scrolling turns the brain to bring the next node to the front, flies into
+// it, and the section opens. Scrolling on flies back out to the whole brain.
 import * as THREE from './vendor/three-0.170.0.module.min.js';
 
 const BG = 0x0d1117;
@@ -24,7 +24,7 @@ function roundTexture(kind) {
   c.width = c.height = 128;
   const g = c.getContext('2d');
   if (kind === 'ring') {
-    g.strokeStyle = '#fff'; g.lineWidth = 7; g.beginPath(); g.arc(64, 64, 54, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(64, 64, 54, 0, Math.PI * 2); g.stroke();
   } else if (kind === 'dot') {
     g.fillStyle = '#fff'; g.beginPath(); g.arc(64, 64, 56, 0, Math.PI * 2); g.fill();
   } else {
@@ -39,7 +39,7 @@ function roundTexture(kind) {
 
 // build(ctx) sets the scene up and returns draw(t, dt), called once per frame.
 // view.heroP goes 0 to 1 over the first screen of scrolling, view.docP over the whole page.
-function run(build, { dim = 0.5, start = 3 } = {}) {
+function run(build, { start = 3 } = {}) {
   const canvas = document.getElementById('scene');
   const toggle = document.getElementById('scene-toggle');
   if (!canvas || !toggle) return;
@@ -67,9 +67,9 @@ function run(build, { dim = 0.5, start = 3 } = {}) {
     camera.aspect = view.w / view.h;
   }
   measure();
-  const draw = build({ scene, camera, renderer, view });
-
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const draw = build({ scene, camera, renderer, view, canvas, tour: !reduced.matches });
+
   let playing = !reduced.matches, last = 0, clock = start, raf = 0;
   function frame(now) {
     raf = 0;
@@ -83,7 +83,6 @@ function run(build, { dim = 0.5, start = 3 } = {}) {
     draw(clock, dt);
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
-    canvas.style.opacity = String(1 - dim * smooth(view.heroP * 1.15));
     if (playing && !document.hidden) raf = requestAnimationFrame(frame);
   }
   const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
@@ -106,26 +105,28 @@ function run(build, { dim = 0.5, start = 3 } = {}) {
 
 // ---------------------------------------------------------------------------
 
-const THOUGHTS = [
-  { label: 'About', sec: 'about', at: [-6.3, 2.7, 0.2] },
-  { label: 'Experience', sec: 'experience', at: [-2.3, 3.5, -0.9] },
-  { label: 'Projects', sec: 'projects', at: [2.7, 3.2, 0.5] },
-  { label: 'Skills', sec: 'skills', at: [6.4, 2.2, -0.5] },
-  { label: 'Contact', sec: 'contact', at: [5.7, -2.7, 0.1] },
-  { label: 'Evaluation', at: [-6.6, -1.3, 0.6] },
-  { label: 'Python', at: [-3.3, -3.2, -0.4] },
-  { label: 'Systems', at: [0.7, -3.5, 0.8] },
-  { label: 'Data', at: [3.3, -0.4, -1.2] },
-  { label: 'Leadership', at: [-1.3, 0.3, 1.0] },
+// One node per page section; `dir` is where on the brain it sits.
+const NODES = [
+  { label: 'About', sec: 'about', dir: [-0.75, 0.55, 0.55] },
+  { label: 'Experience', sec: 'experience', dir: [0.7, 0.7, 0.1] },
+  { label: 'Projects', sec: 'projects', dir: [-0.5, 0.35, -0.8] },
+  { label: 'Skills', sec: 'skills', dir: [0.85, -0.05, -0.5] },
+  { label: 'Contact', sec: 'contact', dir: [0.25, 0.5, 0.85] },
 ];
-const LINKS = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 4], [8, 2], [8, 3], [8, 7], [9, 1], [9, 5], [9, 8], [9, 6], [4, 8]];
+// Smaller nodes with no section, so the brain reads as a network.
+const MINOR = [[0, 1, 0], [-0.9, 0, -0.2], [0.9, 0.3, 0.4], [0, 0.6, -0.8], [-0.3, 0.9, 0.3], [0.4, 0.1, 0.95], [-0.6, -0.1, 0.8], [0.5, 0.85, -0.3], [0, 0.3, -1]];
+const GAP = 1.0; // screens of empty scroll before each section, where the fly-in plays (matches site.css)
 
-run(({ scene, camera, view }) => {
+run(({ scene, camera, view, canvas, tour }) => {
   const rand = seeded(7);
   const COUNT = view.wide ? 7000 : 4200;
   const box = document.getElementById('thoughts'), hint = document.getElementById('scroll-hint');
-  const tags = THOUGHTS.map(th => { const s = document.createElement('span'); s.textContent = th.label; box.append(s); return s; });
-  const secs = THOUGHTS.map(th => (th.sec ? document.getElementById(th.sec) : null));
+  const tag = document.createElement('span');
+  box.append(tag);
+  const secs = NODES.map(n => document.getElementById(n.sec));
+  const roles = document.querySelector('.roles');
+  if (secs.some(el => !el)) return () => {};
+  if (tour) document.documentElement.classList.add('tour');
 
   // ---- One random point on the surface of a brain shape
   function brainPoint(out) {
@@ -146,30 +147,8 @@ run(({ scene, camera, view }) => {
     return out.multiplyScalar(2.1);
   }
 
-  // ---- Each point remembers where it starts and which thought it travels to
-  const start = new Float32Array(COUNT * 3), local = new Float32Array(COUNT * 3), pos = new Float32Array(COUNT * 3);
-  const home = new Uint8Array(COUNT), other = new Int8Array(COUNT), along = new Float32Array(COUNT), delay = new Float32Array(COUNT);
-  const v = new THREE.Vector3(), hubDir = THOUGHTS.map(th => new THREE.Vector3(...th.at).normalize());
-  for (let i = 0; i < COUNT; i++) {
-    brainPoint(v);
-    start.set([v.x, v.y, v.z], i * 3);
-    v.normalize();
-    let best = 0, score = -2;
-    hubDir.forEach((d, k) => { const s = d.dot(v); if (s > score) { score = s; best = k; } });
-    home[i] = best;
-    const mine = LINKS.filter(l => l.includes(best));
-    if (rand() < 0.16 && mine.length) { // some points string out along a link, like a signal on its way
-      const l = mine[Math.floor(rand() * mine.length)];
-      other[i] = l[0] === best ? l[1] : l[0];
-      along[i] = rand() * 0.5;
-      local.set([(rand() - 0.5) * 0.08, (rand() - 0.5) * 0.08, (rand() - 0.5) * 0.08], i * 3);
-    } else {
-      other[i] = -1;
-      const rr = 0.62 * Math.cbrt(rand()), uu = rand() * 2 - 1, tt = rand() * Math.PI * 2, qq = Math.sqrt(1 - uu * uu);
-      local.set([rr * qq * Math.cos(tt), rr * uu, rr * qq * Math.sin(tt)], i * 3);
-    }
-    delay[i] = rand();
-  }
+  const pos = new Float32Array(COUNT * 3), v = new THREE.Vector3(), w = new THREE.Vector3();
+  for (let i = 0; i < COUNT; i++) { brainPoint(v); pos.set([v.x, v.y, v.z], i * 3); }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   // Most points are the accent colour; a few are paler or dimmer, which gives the cloud depth.
@@ -186,101 +165,111 @@ run(({ scene, camera, view }) => {
   const group = new THREE.Group();
   group.add(cloud);
   scene.add(group);
-  const linkPos = new Float32Array(LINKS.length * 6), linkGeo = new THREE.BufferGeometry();
-  linkGeo.setAttribute('position', new THREE.BufferAttribute(linkPos, 3));
-  const linkMat = new THREE.LineBasicMaterial({ color: 0x55648c, transparent: true, opacity: 0 });
-  const links = new THREE.LineSegments(linkGeo, linkMat);
-  links.frustumCulled = false;
-  group.add(links);
 
-  // Signals: small bright dots that travel along the links once the brain has opened.
-  const SIGNALS = LINKS.length * 2, sigPos = new Float32Array(SIGNALS * 3), sigGeo = new THREE.BufferGeometry();
+  // ---- Nodes sit on the surface: the brain point that lies furthest along each direction
+  function onSurface(dir) {
+    w.set(...dir).normalize();
+    let best = 0, score = -Infinity;
+    for (let i = 0; i < COUNT; i++) { const s = pos[i * 3] * w.x + pos[i * 3 + 1] * w.y + pos[i * 3 + 2] * w.z; if (s > score) { score = s; best = i; } }
+    return new THREE.Vector3(pos[best * 3], pos[best * 3 + 1], pos[best * 3 + 2]);
+  }
+  const spots = [...NODES.map(n => onSurface(n.dir)), ...MINOR.map(onSurface)];
+  const facing = NODES.map((n, k) => new THREE.Quaternion().setFromUnitVectors(spots[k].clone().normalize(), new THREE.Vector3(0, 0, 1)));
+  const reach = NODES.map((n, k) => spots[k].length());
+
+  // Every node is wired to its two nearest neighbours.
+  const LINKS = [];
+  spots.forEach((a, i) => {
+    spots.map((b, j) => [a.distanceTo(b), j]).filter(d => d[1] !== i).sort((x, y) => x[0] - y[0]).slice(0, 2)
+      .forEach(([, j]) => { if (!LINKS.some(l => (l[0] === i && l[1] === j) || (l[0] === j && l[1] === i))) LINKS.push([i, j]); });
+  });
+  const linkPos = new Float32Array(LINKS.length * 6);
+  LINKS.forEach(([a, b], k) => { spots[a].toArray(linkPos, k * 6); spots[b].toArray(linkPos, k * 6 + 3); });
+  const linkGeo = new THREE.BufferGeometry();
+  linkGeo.setAttribute('position', new THREE.BufferAttribute(linkPos, 3));
+  group.add(new THREE.LineSegments(linkGeo, new THREE.LineBasicMaterial({ color: 0x55648c, transparent: true, opacity: 0.45 })));
+
+  // Signals: small bright dots that travel along the links.
+  const sigPos = new Float32Array(LINKS.length * 3), sigGeo = new THREE.BufferGeometry();
   sigGeo.setAttribute('position', new THREE.BufferAttribute(sigPos, 3));
-  const sigMat = new THREE.PointsMaterial({ color: 0xeef1ff, size: 0.11, map: roundTexture('glow'), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
-  const signals = new THREE.Points(sigGeo, sigMat);
+  const signals = new THREE.Points(sigGeo, new THREE.PointsMaterial({ color: 0xeef1ff, size: 0.1, map: roundTexture('glow'), transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending }));
   signals.frustumCulled = false;
   group.add(signals);
-  const sigSpeed = Array.from({ length: SIGNALS }, () => 0.12 + rand() * 0.16), sigShift = Array.from({ length: SIGNALS }, () => rand());
+  const sigSpeed = LINKS.map(() => 0.1 + rand() * 0.14), sigShift = LINKS.map(() => rand());
 
-  // A soft glow behind each thought; the one for the section on screen is brightest.
   const glowTex = roundTexture('glow');
-  const glows = THOUGHTS.map(() => {
-    const g = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x7f8df0, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
-    g.scale.setScalar(3.4);
+  const glows = spots.map((p, k) => {
+    const g = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: k < NODES.length ? 0x8f9cff : 0x7f8df0, transparent: true, opacity: 0.3, depthWrite: false, blending: THREE.AdditiveBlending }));
+    g.position.copy(p);
+    g.scale.setScalar(k < NODES.length ? 0.95 : 0.5);
     group.add(g);
     return g;
   });
-  const lit = THOUGHTS.map(() => 0);
+  // The ring that bursts out of a node as its section opens.
+  const ring = new THREE.Sprite(new THREE.SpriteMaterial({ map: roundTexture('ring'), color: 0xc7d0ff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+  group.add(ring);
 
-  const hub = new Float32Array(THOUGHTS.length * 3);
-  let laidFor = '', drawnOpen = -1, active = -1, tick = 0, driftX = 0, driftY = 0;
-  function layout() { // thought positions depend on the window shape
-    const sx = view.wide ? Math.min(1.25, camera.aspect / 1.75) : camera.aspect * 0.66, sy = view.wide ? 1 : 1.5;
-    THOUGHTS.forEach((th, k) => hub.set([th.at[0] * sx, th.at[1] * sy, th.at[2]], k * 3));
-    LINKS.forEach(([a, b], k) => { linkPos.set(hub.subarray(a * 3, a * 3 + 3), k * 6); linkPos.set(hub.subarray(b * 3, b * 3 + 3), k * 6 + 3); });
-    glows.forEach((g, k) => g.position.set(hub[k * 3], hub[k * 3 + 1], hub[k * 3 + 2] - 0.4));
-    linkGeo.attributes.position.needsUpdate = true;
-    drawnOpen = -1;
-  }
+  const idle = new THREE.Quaternion(), wobble = new THREE.Quaternion(), euler = new THREE.Euler(), UP = new THREE.Vector3(0, 1, 0);
+  let shownTag = -1;
 
   return t => {
-    const key = `${view.w}x${view.h}`;
-    if (key !== laidFor) { laidFor = key; layout(); }
-    const open = smooth(clamp01(scrollY / (0.85 * innerHeight)));
-    if (open !== drawnOpen) {
-      drawnOpen = open;
-      for (let i = 0; i < COUNT; i++) {
-        const e = smooth(open * 1.4 - delay[i] * 0.4), a = home[i] * 3, j = i * 3;
-        let tx = hub[a], ty = hub[a + 1], tz = hub[a + 2];
-        if (other[i] >= 0) { const b = other[i] * 3, f = along[i]; tx += (hub[b] - tx) * f; ty += (hub[b + 1] - ty) * f; tz += (hub[b + 2] - tz) * f; }
-        pos[j] = start[j] + (tx + local[j] - start[j]) * e;
-        pos[j + 1] = start[j + 1] + (ty + local[j + 1] - start[j + 1]) * e;
-        pos[j + 2] = start[j + 2] + (tz + local[j + 2] - start[j + 2]) * e;
-      }
-      geo.attributes.position.needsUpdate = true;
-    }
-    const wired = smooth((open - 0.55) / 0.45);
-    linkMat.opacity = 0.55 * wired;
-    sigMat.opacity = 0.9 * wired;
-    if (wired > 0) {
-      for (let k = 0; k < SIGNALS; k++) {
-        const l = LINKS[k % LINKS.length], back = k >= LINKS.length;
-        const f = (t * sigSpeed[k] + sigShift[k]) % 1, a = (back ? l[1] : l[0]) * 3, b = (back ? l[0] : l[1]) * 3;
-        sigPos[k * 3] = hub[a] + (hub[b] - hub[a]) * f;
-        sigPos[k * 3 + 1] = hub[a + 1] + (hub[b + 1] - hub[a + 1]) * f;
-        sigPos[k * 3 + 2] = hub[a + 2] + (hub[b + 2] - hub[a + 2]) * f;
-      }
-      sigGeo.attributes.position.needsUpdate = true;
-    }
-    glows.forEach((g, k) => { lit[k] += ((k === active ? 1 : 0) - lit[k]) * 0.06; g.material.opacity = wired * (0.1 + 0.34 * lit[k]); });
-    // On a phone the brain sits behind the text, so it is drawn fainter until it opens.
-    cloudMat.opacity = view.wide ? 0.9 : 0.68 + 0.22 * open;
-    group.rotation.set(view.py * 0.15 * (1 - open), (0.55 + Math.sin(t * 0.25) * 0.45 + view.px * 0.4) * (1 - open), 0);
-    group.position.y = Math.sin(t * 0.6) * 0.08;
+    const vh = Math.max(1, innerHeight), last = NODES.length - 1;
+    // k is the section being read or the next one coming up.
+    let k = last, rect = null;
+    for (let i = 0; i <= last; i++) { const r = secs[i].getBoundingClientRect(); if (r.bottom > 0.3 * vh || i === last) { k = i; rect = r; break; } }
+    const top = rect.top / vh, bottom = rect.bottom / vh;
+    // Scroll decides everything: turn towards the node, fly in, and fly out again at the end of the section.
+    const turn = tour ? smooth((0.3 + GAP - top) / (GAP - 0.3 + 0.0001)) : 0;
+    const flyIn = tour ? smooth((1.0 - top) / 0.38) : 0;
+    const flyOut = k === last ? 1 : smooth((bottom - 0.3) / 0.25);
+    const zoom = flyIn * flyOut;
+    if (tour) secs.forEach((el, i) => el.classList.toggle('open', i === k && zoom > 0.5));
 
-    // Which section is on screen decides which thought is lit and where the view leans.
-    if (tick++ % 8 === 0) {
-      let now = -1;
-      secs.forEach((el, k) => { if (!el) return; const r = el.getBoundingClientRect(); if (r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5) now = k; });
-      if (now !== active) { active = now; tags.forEach((s, k) => s.classList.toggle('on', k === active)); }
-    }
-    driftX += ((active >= 0 ? hub[active * 3] * 0.1 : 0) - driftX) * 0.03;
-    driftY += ((active >= 0 ? hub[active * 3 + 1] * 0.1 : 0) - driftY) * 0.03;
-    camera.position.set(driftX, driftY, view.wide ? 14 : 17 + open * 4);
-    camera.lookAt(driftX * 0.6, driftY * 0.6, 0);
-    if (view.wide) camera.setViewOffset(view.w, view.h, -view.w * 0.23 * (1 - open), 0, view.w, view.h);
-    else camera.setViewOffset(view.w, view.h, 0, view.h * 0.06 * (1 - open), view.w, view.h);
+    // Orientation: a slow idle sway before the first node, then node to node.
+    idle.setFromAxisAngle(UP, 0.55 + Math.sin(t * 0.25) * 0.45);
+    group.quaternion.slerpQuaternions(k > 0 ? facing[k - 1] : idle, facing[k], turn);
+    const calm = 1 - 0.75 * zoom;
+    euler.set((view.py * 0.15 + Math.sin(t * 0.4) * 0.04) * calm, (view.px * 0.3 + Math.sin(t * 0.3) * 0.1) * calm * (k > 0 || turn > 0 ? 1 : 0.3), 0);
+    group.quaternion.premultiply(wobble.setFromEuler(euler));
+    group.position.y = Math.sin(t * 0.6) * 0.08 * (1 - zoom);
+    group.updateMatrixWorld();
+
+    // Camera: far for the whole brain, close for one node.
+    const side = 1 - smooth(view.heroP * 1.2); // in the hero the brain sits beside the text
+    // On a phone the whole brain only fits from further back.
+    const far = view.wide ? 14 : 17 + 5 * (1 - side), near = reach[k] + (view.wide ? 3.2 : 4);
+    camera.position.set(0, 0, far + (near - far) * zoom);
+    camera.lookAt(0, 0, reach[k] * zoom);
+    if (view.wide) camera.setViewOffset(view.w, view.h, -view.w * 0.23 * side, 0, view.w, view.h);
+    else camera.setViewOffset(view.w, view.h, 0, view.h * 0.06 * side, view.w, view.h);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
 
-    const shown = smooth((open - 0.6) / 0.4);
-    box.style.opacity = String(shown);
-    if (hint) hint.style.opacity = String(1 - clamp01(open * 5));
-    if (shown > 0) {
-      THOUGHTS.forEach((th, k) => {
-        v.set(hub[k * 3], hub[k * 3 + 1] + 0.75, hub[k * 3 + 2]).applyMatrix4(group.matrixWorld).project(camera);
-        tags[k].style.transform = `translate(${((v.x + 1) / 2) * view.w}px, ${((1 - v.y) / 2) * view.h}px) translate(-50%, -100%)`;
-      });
+    for (let i = 0; i < LINKS.length; i++) {
+      const a = spots[LINKS[i][0]], b = spots[LINKS[i][1]], f = (t * sigSpeed[i] + sigShift[i]) % 1;
+      sigPos[i * 3] = a.x + (b.x - a.x) * f; sigPos[i * 3 + 1] = a.y + (b.y - a.y) * f; sigPos[i * 3 + 2] = a.z + (b.z - a.z) * f;
     }
+    sigGeo.attributes.position.needsUpdate = true;
+    glows.forEach((g, i) => { g.material.opacity = i === k ? 0.35 + 0.45 * Math.max(turn, zoom) : i < NODES.length ? 0.3 : 0.2; });
+    const burst = smooth((zoom - 0.5) / 0.5);
+    ring.position.copy(spots[k]);
+    ring.scale.setScalar(0.3 + burst * 3.2);
+    ring.material.opacity = 0.5 * Math.sin(Math.PI * burst);
+
+    // The canvas fades back wherever page text is on screen, so the text stays easy to read.
+    let cover = tour ? smooth((0.95 - top) / 0.3) * (k === last ? 1 : smooth((bottom - 0.3) / 0.25)) : smooth(view.heroP * 1.15);
+    if (roles && tour) { const r = roles.getBoundingClientRect(); cover = Math.max(cover, smooth((0.95 - r.top / vh) / 0.3) * smooth((r.bottom / vh - 0.05) / 0.3)); }
+    canvas.style.opacity = String(1 - (tour ? 0.66 : 0.5) * cover);
+    cloudMat.opacity = view.wide ? 0.9 : 0.68 + 0.22 * (1 - side);
+
+    // The node's name shows only in the empty stretch before its section, never over page text.
+    const named = tour ? smooth((1.3 - top) / 0.1) * (1 - smooth((0.8 - top) / 0.14)) : 0;
+    box.style.opacity = String(named);
+    if (named > 0) {
+      if (shownTag !== k) { shownTag = k; tag.textContent = NODES[k].label; }
+      v.copy(spots[k]).applyMatrix4(group.matrixWorld).project(camera);
+      tag.style.transform = `translate(${((v.x + 1) / 2) * view.w}px, ${((1 - v.y) / 2) * view.h - 26 - 60 * zoom}px) translate(-50%, -100%)`;
+    }
+    if (hint) hint.style.opacity = String(1 - clamp01(view.heroP * 5));
   };
-}, { dim: 0.5 });
+});
