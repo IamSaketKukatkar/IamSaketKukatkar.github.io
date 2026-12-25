@@ -1,6 +1,7 @@
-// One cloud of glowing particles that starts as a brain. As the page scrolls
-// the particles fly apart and settle into a new shape for each section and
-// each project, while the shape sits beside the text it belongs to.
+// A small robot floats beside the headline and watches the pointer with its
+// head and eyes. As the page scrolls it breaks into glowing particles, which
+// settle into a new shape for each section and each project, beside the text
+// that shape belongs to.
 import * as THREE from './vendor/three-0.170.0.module.min.js';
 
 const BG = 0x0d1117;
@@ -53,9 +54,12 @@ function run(build, { start = 3 } = {}) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(BG);
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 120);
-  const view = { w: 1, h: 1, wide: true, heroP: 0, docP: 0, px: 0, py: 0 };
+  const view = { w: 1, h: 1, wide: true, heroP: 0, docP: 0, px: 0, py: 0, ptr: { x: 0, y: 0, at: -1e9 } };
   const pointer = { x: 0, y: 0 };
+  const seen = e => { view.ptr.x = e.clientX; view.ptr.y = e.clientY; view.ptr.at = performance.now(); };
+  addEventListener('pointerdown', seen, { passive: true });
   addEventListener('pointermove', e => {
+    seen(e);
     if (e.pointerType === 'touch') return;
     pointer.x = e.clientX / innerWidth - 0.5;
     pointer.y = e.clientY / innerHeight - 0.5;
@@ -108,6 +112,14 @@ function run(build, { start = 3 } = {}) {
 // inside a box about five units across.
 
 const TAU = Math.PI * 2;
+// The robot's body is an egg: [radius, height below the neck].
+const BODY = [[0, 0], [0.55, -0.02], [1.0, -0.25], [1.22, -0.9], [1.15, -1.7], [0.85, -2.4], [0.4, -2.85], [0, -2.95]];
+function bodyRadius(y) {
+  for (let i = 1; i < BODY.length; i++) {
+    if (y >= BODY[i][1]) { const a = BODY[i - 1], b = BODY[i]; return a[0] + (b[0] - a[0]) * ((a[1] - y) / Math.max(1e-6, a[1] - b[1])); }
+  }
+  return 0;
+}
 function onSphere(r, R, cx = 0, cy = 0, cz = 0) {
   const u = r() * 2 - 1, th = r() * TAU, q = Math.sqrt(1 - u * u);
   return [cx + R * q * Math.cos(th), cy + R * u, cz + R * q * Math.sin(th)];
@@ -125,24 +137,14 @@ function onBox(r, cx, cy, cz, w, h, d) { // surface of a box
 const pick = (r, list) => list[Math.floor(r() * list.length)];
 
 const SHAPES = {
-  brain(r) {
-    const k = r(), u = r() * 2 - 1, th = r() * TAU, q = Math.sqrt(1 - u * u);
-    let p;
-    if (k < 0.86) { // the two halves of the cerebrum, with folds
-      const s = r() < 0.5 ? -1 : 1, dx = Math.abs(q * Math.cos(th)), dy = u, dz = q * Math.sin(th);
-      const fold = 1 + 0.045 * Math.sin(11 * dy + 4 * Math.sin(5 * dz) + s) + 0.03 * Math.sin(9 * dz + 12 * dx);
-      const shell = (0.93 + 0.07 * r()) * fold;
-      let y = dy * 1.18 * shell;
-      if (y < -0.62) y = -0.62 + (y + 0.62) * 0.25; // flat underside
-      p = [s * (0.07 + dx * 1.12 * shell * (1 - 0.1 * dz)), y, dz * 1.72 * shell];
-    } else if (k < 0.96) { // cerebellum, low at the back
-      p = [q * Math.cos(th) * 0.78, -0.98 + u * 0.42 + 0.02 * Math.sin(q * Math.cos(th) * 30), -1.2 + q * Math.sin(th) * 0.52];
-    } else { // brain stem
-      const h = r();
-      p = [Math.cos(th) * 0.2, -0.9 - h, -0.55 + Math.sin(th) * 0.2 - h * 0.15];
-    }
-    // Turned a quarter so the side view, the one people recognise, faces the reader.
-    return [p[2] * 1.75, p[1] * 1.75 + 0.3, -p[0] * 1.75];
+  robot(r) { // the same outline as the solid robot below
+    const k = r();
+    if (k < 0.36) { const p = onSphere(r, 1.25); return [p[0] * 1.18, 1.15 + p[1], p[2] * 1.05]; }
+    if (k < 0.45) { const rr = 0.22 * Math.sqrt(r()), th = r() * TAU; return [(r() < 0.5 ? -0.53 : 0.53) + rr * Math.cos(th), 1.2 + 1.45 * rr * Math.sin(th), 1.3]; }
+    if (k < 0.8) { const y = -r() * 2.95, th = r() * TAU, R = bodyRadius(y); return [R * Math.cos(th), -0.3 + y, 0.85 * R * Math.sin(th)]; }
+    if (k < 0.9) return onSphere(r, 0.36, r() < 0.5 ? -1.85 : 1.85, -1.6, 0.35);
+    if (k < 0.95) return onSphere(r, 0.3, r() < 0.5 ? -1.5 : 1.5, 1.15, 0);
+    return r() < 0.5 ? onStroke(r, [0, 2.4, 0], [0, 2.9, 0], 0.03) : onSphere(r, 0.14, 0, 3.0, 0);
   },
   person(r) { // About: head and shoulders
     if (r() < 0.36) return onSphere(r, 0.95, 0, 1.25, 0);
@@ -213,7 +215,7 @@ const SHAPES = {
 const CHAPTERS = [['about', 'person'], ['experience', 'growth'], ['projects', 'cube'], ['skills', 'code'], ['contact', 'mail']];
 const PROJECT_SHAPES = { raftkv: 'cluster', chronodb: 'database', annlite: 'neighbours', findex: 'search', evalstats: 'curves' };
 
-run(({ scene, camera, view, canvas, tour }) => {
+run(({ scene, camera, renderer, view, canvas, tour }) => {
   const rand = seeded(7);
   const COUNT = view.wide ? 9000 : 5200;
   const box = document.getElementById('thoughts'), hint = document.getElementById('scroll-hint');
@@ -223,7 +225,7 @@ run(({ scene, camera, view, canvas, tour }) => {
   if (tour) document.documentElement.classList.add('tour');
 
   // ---- Stops: places on the page where one shape is fully formed
-  const stops = [{ shape: 'brain', y: () => innerHeight * 0.5, side: 1, hero: true }];
+  const stops = [{ shape: 'robot', y: () => innerHeight * 0.5, side: 1, hero: true }];
   const titles = [];
   CHAPTERS.forEach(([id, shape], i) => {
     const el = secs[i];
@@ -254,7 +256,7 @@ run(({ scene, camera, view, canvas, tour }) => {
   });
   const pos = new Float32Array(COUNT * 3), swirl = new Float32Array(COUNT * 3), lag = new Float32Array(COUNT);
   for (let i = 0; i < COUNT; i++) { swirl.set(onSphere(rand, 0.6 + rand() * 1.6), i * 3); lag[i] = rand(); }
-  pos.set(targets.brain);
+  pos.set(targets.robot);
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   const tint = new Float32Array(COUNT * 3), base = new THREE.Color(0xb4bcff), pale = new THREE.Color(0xffffff), mix = new THREE.Color();
@@ -276,9 +278,145 @@ run(({ scene, camera, view, canvas, tour }) => {
   halo.position.z = -1.5;
   scene.add(halo);
 
+
+  // ---- The robot, built from plain shapes so the page loads no model file
+  const fades = [];
+  const keep = (m, o = 1) => { fades.push([m, o]); return m; };
+  const solid = o => keep(new THREE.MeshStandardMaterial(o));
+  const shell = solid({ color: 0xe8ecf6, roughness: 0.32, metalness: 0.2 });
+  const dark = solid({ color: 0x1b2130, roughness: 0.45, metalness: 0.5 });
+  const glass = solid({ color: 0x070a12, roughness: 0.12, metalness: 0.7 });
+  const lit = keep(new THREE.MeshBasicMaterial({ color: 0xa8ecff }));
+  const glowTex = roundTexture('glow');
+  const glowSprite = (color, size, opacity) => {
+    const sp = new THREE.Sprite(keep(new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending }), opacity));
+    sp.scale.setScalar(size);
+    return sp;
+  };
+  const part = (geo, mat, parent, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); parent.add(m); return m; };
+
+  // Something for the shiny parts to reflect: a dark room with three soft lamps.
+  const room = new THREE.Scene();
+  part(new THREE.SphereGeometry(20, 16, 8), new THREE.MeshBasicMaterial({ color: 0x10131c, side: THREE.BackSide }), room);
+  [[0xffffff, 0, 9, 4, 9], [0x7a6cff, -10, 2, 3, 6], [0x58c4ff, 10, 0, 2, 5], [0xffffff, 3, 2, 12, 3]].forEach(([c, x, y, z, sz]) => {
+    part(new THREE.SphereGeometry(sz, 12, 8), new THREE.MeshBasicMaterial({ color: c }), room, x, y, z);
+  });
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(room, 0.04).texture;
+  pmrem.dispose();
+  const key = new THREE.DirectionalLight(0xffffff, 1.6), rim = new THREE.DirectionalLight(0x8f7dff, 2.2);
+  key.position.set(3, 5, 6);
+  rim.position.set(-5, 2, -4);
+  scene.add(key, rim);
+
+  const bot = new THREE.Group(), head = new THREE.Group(), skull = new THREE.Group(), eyes = new THREE.Group();
+  group.add(bot);
+  head.position.y = 1.15;
+  skull.scale.set(1.18, 1, 1.05);
+  bot.add(head);
+  head.add(skull);
+  skull.add(eyes);
+  const R = 1.25;
+  part(new THREE.SphereGeometry(R, 56, 40), shell, skull);
+  part(new THREE.SphereGeometry(R * 1.012, 56, 24, Math.PI / 2 - 1.02, 2.04, 1.02, 0.98), glass, skull); // the dark face plate
+  const eyeGeo = new THREE.CircleGeometry(0.2, 32), eyeL = [];
+  [-0.37, 0.37].forEach(a => {
+    const hold = new THREE.Group();
+    hold.rotation.set(-0.03, a, 0);
+    const e = part(eyeGeo, lit, hold, 0, 0, R * 1.03);
+    e.scale.y = 1.45;
+    const g = glowSprite(0x58b6ff, 1.0, 0.4);
+    g.position.z = R * 1.035;
+    hold.add(g);
+    eyes.add(hold);
+    eyeL.push(e);
+  });
+  const smile = new THREE.Group();
+  smile.rotation.x = 0.4;
+  part(new THREE.TorusGeometry(0.15, 0.022, 8, 24, Math.PI), lit, smile, 0, 0, R * 1.03).rotation.z = Math.PI;
+  eyes.add(smile);
+  [-1, 1].forEach(sd => { // ears
+    const ear = part(new THREE.CylinderGeometry(0.3, 0.34, 0.2, 32), dark, head, sd * (R * 1.18 + 0.04), 0, 0);
+    ear.rotation.z = Math.PI / 2;
+    part(new THREE.CircleGeometry(0.16, 24), lit, head, sd * (R * 1.18 + 0.145), 0, 0).rotation.y = sd * Math.PI / 2;
+  });
+  part(new THREE.CylinderGeometry(0.035, 0.035, 0.55, 12), dark, head, 0, R + 0.22, 0);
+  const bulb = part(new THREE.SphereGeometry(0.13, 20, 14), lit, head, 0, R + 0.6, 0);
+  const bulbGlow = glowSprite(0x7a8cff, 1.1, 0.6);
+  bulbGlow.position.y = R + 0.6;
+  head.add(bulbGlow);
+  part(new THREE.CylinderGeometry(0.3, 0.36, 0.5, 24), dark, bot, 0, -0.2, 0); // neck
+  const profile = new THREE.SplineCurve(BODY.map(p => new THREE.Vector2(p[0], p[1]))).getPoints(48);
+  profile[0].x = profile[profile.length - 1].x = 0;
+  const body = part(new THREE.LatheGeometry(profile, 56), shell, bot, 0, -0.3, 0);
+  body.scale.z = 0.85;
+  part(new THREE.TorusGeometry(0.27, 0.05, 12, 32), dark, bot, 0, -1.35, 1.02);
+  part(new THREE.CircleGeometry(0.22, 32), lit, bot, 0, -1.35, 1.03);
+  const core = glowSprite(0x6c7dff, 1.5, 0.5);
+  core.position.set(0, -1.35, 1.1);
+  bot.add(core);
+  const hands = [-1, 1].map(sd => {
+    const h = part(new THREE.SphereGeometry(0.36, 28, 20), shell, bot, sd * 1.85, -1.6, 0.35);
+    h.scale.set(0.82, 1.1, 0.82);
+    return h;
+  });
+  const under = glowSprite(0x6c5cff, 4.2, 0.55); // the light it floats on
+  under.scale.y = 0.9;
+  under.position.y = -3.75;
+  bot.add(under);
+
+  const look = { yaw: 0, pitch: 0, ey: 0, ep: 0, blink: 0, nextBlink: 2.5, faded: -1 };
+  const headAt = new THREE.Vector3();
+  function driveRobot(t, dt, k) {
+    const state = k + (view.wide ? 0 : 2);
+    if (state !== look.faded) { // k is 0 when the robot is solid and 1 when it has turned into particles
+      look.faded = state;
+      bot.visible = k < 0.999;
+      fades.forEach(([m, o]) => { m.transparent = k > 0 || m.isSpriteMaterial; m.opacity = o * (1 - k); });
+      bot.scale.setScalar((view.wide ? 1 : 0.74) * (1 - 0.12 * k));
+    }
+    if (!bot.visible) return;
+    // Where the pointer is, measured from the robot's head on the screen.
+    headAt.set(0, 1.15, 0).applyMatrix4(bot.matrixWorld).project(camera);
+    const sx = (headAt.x * 0.5 + 0.5) * view.w, sy = (0.5 - headAt.y * 0.5) * view.h;
+    let ty, tp;
+    if (performance.now() - view.ptr.at < 3500) {
+      ty = Math.max(-1, Math.min(1, (view.ptr.x - sx) / (view.w * 0.45)));
+      tp = Math.max(-1, Math.min(1, (view.ptr.y - sy) / (view.h * 0.5)));
+    } else { // nobody is moving a pointer (or it is a phone): look around, and mostly at the reader
+      ty = Math.sin(t * 0.55) * Math.sin(t * 0.21) * 0.7 + (view.wide ? -0.25 : 0);
+      tp = Math.sin(t * 0.43 + 1) * 0.22;
+    }
+    const ease = 1 - Math.exp(-dt * 7), quick = 1 - Math.exp(-dt * 16);
+    look.yaw += (ty * 0.72 - look.yaw) * ease;
+    look.pitch += (tp * 0.42 - look.pitch) * ease;
+    look.ey += (ty * 0.2 - look.ey) * quick; // the eyes get there first
+    look.ep += (tp * 0.13 - look.ep) * quick;
+    head.rotation.set(look.pitch, look.yaw, -look.yaw * 0.08);
+    eyes.rotation.set(look.ep, look.ey, 0);
+    bot.rotation.set(look.pitch * 0.12, look.yaw * 0.28, 0);
+    // On a phone the robot has the top of the first screen to itself and scrolls away with the page.
+    const lift = view.wide ? 0 : (Math.min(scrollY, view.h * 2) + view.h * 0.235) * (13.77 / view.h);
+    bot.position.y = 0.15 + Math.sin(t * 1.3) * 0.09 + lift;
+    // Blink now and then.
+    look.nextBlink -= dt;
+    if (look.nextBlink < 0) { look.blink = 1; look.nextBlink = 2.2 + (Math.sin(t * 12.9898) * 0.5 + 0.5) * 3.5; }
+    look.blink = Math.max(0, look.blink - dt * 7);
+    const lid = 1.45 * (1 - 0.92 * Math.sin(Math.PI * look.blink));
+    eyeL.forEach(e => { e.scale.y = lid; });
+    // A wave hello in the first seconds, then the hands just hover.
+    const hello = smooth((t - 3.2) / 0.5) * (1 - smooth((t - 5.6) / 0.6));
+    hands[0].position.set(-1.85, -1.6 + Math.sin(t * 1.3 + 1.2) * 0.1, 0.35);
+    hands[1].position.set(1.85 + hello * (0.25 + Math.sin(t * 9) * 0.22), -1.6 + Math.sin(t * 1.3 + 2.4) * 0.1 + hello * 2.1, 0.35);
+    const pulse = 0.75 + 0.25 * Math.sin(t * 2.4);
+    bulb.scale.setScalar(0.9 + 0.15 * pulse);
+    bulbGlow.material.opacity = 0.6 * pulse * (1 - k);
+    core.material.opacity = 0.5 * pulse * (1 - k);
+  }
+
   let ys = [], measured = '', drawn = -1, sideNow = 1, tick = 0;
 
-  return t => {
+  return (t, dt) => {
     const vh = Math.max(1, innerHeight), c = scrollY + vh * 0.5;
     // Positions on the page only change when the layout does, so they are measured now and then.
     const key = `${view.w}x${view.h}x${document.documentElement.scrollHeight}`;
@@ -307,9 +445,14 @@ run(({ scene, camera, view, canvas, tour }) => {
       geo.attributes.position.needsUpdate = true;
     }
 
+    // In the hero the robot is solid; as the first scroll begins it fades into the particles.
+    const k = !tour ? 0 : i0 === 0 ? smooth(m * 3.2) : 1;
+    cloudMat.opacity = 0.95 * k;
     // A slow sway, a full turn during each change of shape, and a little pointer parallax.
-    group.rotation.set(view.py * 0.18 + Math.sin(t * 0.35) * 0.05, Math.sin(t * 0.3) * 0.42 + view.px * 0.35 + smooth(m) * TAU, 0);
-    group.position.y = Math.sin(t * 0.6) * 0.08;
+    group.rotation.set((view.py * 0.18 + Math.sin(t * 0.35) * 0.05) * k, (Math.sin(t * 0.3) * 0.42 + view.px * 0.35) * k + smooth(m) * TAU, 0);
+    group.position.y = Math.sin(t * 0.6) * 0.08 * k;
+    group.updateMatrixWorld();
+    driveRobot(t, dt, k);
 
     // Beside the text on a wide screen (right in the hero, left after it); centred and higher on a phone.
     const want = stops[i0].side + (stops[i1].side - stops[i0].side) * smooth(m);
@@ -317,7 +460,7 @@ run(({ scene, camera, view, canvas, tour }) => {
     camera.position.set(0, 0, view.wide ? 15 : 20);
     camera.lookAt(0, 0, 0);
     if (view.wide) camera.setViewOffset(view.w, view.h, -view.w * 0.24 * sideNow, 0, view.w, view.h);
-    else camera.setViewOffset(view.w, view.h, 0, view.h * 0.1 * (1 - clamp01(view.heroP * 2)), view.w, view.h);
+    else camera.clearViewOffset();
 
     // Sections open as they arrive and close as they leave; the canvas fades back behind their text.
     let cover = 0;
@@ -331,7 +474,6 @@ run(({ scene, camera, view, canvas, tour }) => {
     });
     if (roles) { const r = roles.getBoundingClientRect(); cover = Math.max(cover, smooth((0.95 - r.top / vh) / 0.3) * smooth((r.bottom / vh - 0.05) / 0.3)); }
     if (!tour) cover = smooth(view.heroP * 1.15);
-    if (!view.wide) cover = Math.max(cover, 0.22 * (1 - clamp01(view.heroP * 2))); // behind the hero text on a phone
     canvas.style.opacity = String(1 - 0.72 * cover);
 
     // The section's name stands beside its shape in the empty screen before the section.

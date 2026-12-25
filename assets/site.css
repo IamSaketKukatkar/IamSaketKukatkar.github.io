@@ -275,3 +275,5 @@ footer nav{display:flex;gap:18px}
   .tour #projects .more{text-align:right}
 }
 @media (max-width:900px){.chapter{left:7%;right:7%;top:auto;bottom:13%;margin-top:0;text-align:center}.has-scene .wordmark{top:30%}}
+/* On a phone the robot has the top of the first screen; the words start below it. */
+@media (max-width:900px){.has-scene .hero{padding-top:47svh;align-items:flex-start}.has-scene .hero::after{background:none}}
