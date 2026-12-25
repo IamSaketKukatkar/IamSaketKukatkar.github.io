@@ -241,9 +241,8 @@ footer nav{display:flex;gap:18px}
 
 /* variant: brain */
 .thoughts{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0}
-.thoughts span{position:absolute;left:0;top:0;font:500 12.5px var(--mono);letter-spacing:.04em;color:var(--text-primary);white-space:nowrap;padding:4px 10px;border:1px solid var(--border);border-radius:99px;background:rgba(13,17,23,.72);will-change:transform}
 .scroll-hint{position:fixed;transition:opacity .4s ease;left:50%;bottom:26px;transform:translateX(-50%);z-index:2;font:500 12px var(--mono);color:var(--text-muted);letter-spacing:.06em}
-@media (max-width:900px){.thoughts span{font-size:11px;padding:3px 8px}.scroll-hint{display:none}}
+@media (max-width:900px){.scroll-hint{display:none}}
 
 /* full-page scene */
 #scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
@@ -254,12 +253,25 @@ footer nav{display:flex;gap:18px}
 .has-scene footer{background:rgba(13,17,23,.7)}
 .scene-toggle{position:fixed}
 .thoughts{position:fixed;z-index:-1}
-.thoughts span{font-size:14px;padding:6px 14px;color:var(--accent);border-color:var(--border-hover)}
 
-/* scroll tour: an empty screen before each section, where the brain turns and flies into that section's node */
+/* scroll tour: an empty screen before each section, where the particles form that section's shape beside its name */
 .tour main>section[id]{margin-top:100vh}
 .tour main>section[id]>.wrap{opacity:0;transform:translateY(28px) scale(.97);transition:opacity .55s ease,transform .55s ease}
 .tour main>section[id].open>.wrap{opacity:1;transform:none}
 .tour main>section.alt{background:transparent;transition:background .55s ease}
 .tour main>section.alt.open{background:rgba(17,23,34,.62)}
-@media (max-width:900px){.thoughts span{font-size:12.5px;padding:5px 11px}}
+.chapter{position:absolute;left:54%;right:6%;top:50%;margin-top:-70px;opacity:0;will-change:transform,opacity}
+.chapter span{display:block;font:500 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.chapter strong{display:block;font:700 clamp(30px,4.2vw,60px)/1.08 var(--font);letter-spacing:-.02em;color:var(--text-primary)}
+/* hero: a beam of light and the name, very large and very faint, behind everything */
+.wordmark{display:none}
+.has-scene .wordmark{display:block;position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font:800 clamp(72px,15.5vw,250px)/1 var(--font);letter-spacing:-.02em;white-space:nowrap;color:rgba(255,255,255,.03);pointer-events:none;user-select:none}
+.has-scene .hero::before{display:block;inset:auto;left:-14%;top:-45%;width:34%;height:150%;background:linear-gradient(180deg,rgba(124,116,255,.6),rgba(124,116,255,0) 78%);background-size:auto;transform:rotate(-40deg);filter:blur(60px);opacity:.42;-webkit-mask-image:none;mask-image:none}
+/* on a wide screen the project cards run down the right while their shapes form on the left */
+@media (min-width:1001px){
+  .tour #projects .pgrid{grid-template-columns:minmax(0,1fr);width:min(50%,600px);margin-left:auto;gap:0}
+  .tour #projects .pcard.feat{grid-column:auto;display:flex;flex-direction:column;align-items:stretch;margin:14vh 0 34vh;background:rgba(22,28,39,.82)}
+  .tour #projects .pcard.feat .proof{grid-row:auto}
+  .tour #projects .more{text-align:right}
+}
+@media (max-width:900px){.chapter{left:7%;right:7%;top:auto;bottom:13%;margin-top:0;text-align:center}.has-scene .wordmark{top:30%}}
