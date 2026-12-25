@@ -19,9 +19,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=d8478ab769">
+<link rel="stylesheet" href="assets/site.css?v=d96f60d3b4">
 </head>
 <body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="thoughts" class="thoughts" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header id="top">
@@ -57,13 +59,20 @@
         <a href="assets/Saket_Kukatkar_Resume.pdf" download="Saket_Kukatkar_Resume.pdf">Resume ↓</a>
       </div>
     </div>
-    <aside class="pods rv" data-d="300" aria-label="Role progression at Ethara AI">
+  </div>
+  <p id="scroll-hint" class="scroll-hint" aria-hidden="true">scroll to open ↓</p>
+  <button type="button" id="scene-toggle" class="scene-toggle" aria-pressed="false" hidden>Pause animation</button>
+</section>
+
+<section class="roles" aria-label="Role progression at Ethara AI">
+  <div class="wrap">
+    <div class="pods rv">
       <h2><span>Role progression</span><span>Ethara AI</span></h2>
       <div class="pod"><span>01</span><div><strong>Non-Stem · QR</strong><small>Founding member, training &amp; roster</small></div><em>team of 40</em></div>
       <div class="pod"><span>02</span><div><strong>Evals · Pod Lead</strong><small>Quality at scale</small></div><em>team of 100</em></div>
       <div class="pod"><span>03</span><div><strong>T2AV Sourcing · Pod Lead</strong><small>End-to-end client delivery</small></div><em>team of 30–35</em></div>
       <div class="pod"><span>04</span><div><strong>Q7R + IG Entity · Pod Lead</strong><small>Current · precision review</small></div><em>team of 20–23</em></div>
-    </aside>
+    </div>
   </div>
 </section>
 
@@ -490,6 +499,7 @@
   </div>
 </footer>
 
+<script type="module" src="assets/scene.js?v=c2ed6148a8"></script>
 <script src="assets/site.js?v=ff76234914" defer></script>
 </body>
 </html>

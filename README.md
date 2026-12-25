@@ -2,7 +2,7 @@
 
 My portfolio site: experience, projects, skills and contact. Live at **https://iamsaketkukatkar.github.io**.
 
-It is a plain static site (HTML, CSS and a small amount of JavaScript) served by GitHub Pages. There is no build step and no framework, so what is in this repository is exactly what visitors get.
+It is a plain static site (HTML, CSS, a small amount of JavaScript and one WebGL background scene) served by GitHub Pages. There is no build step and no framework, so what is in this repository is exactly what visitors get.
 
 ## Files
 
@@ -11,6 +11,8 @@ It is a plain static site (HTML, CSS and a small amount of JavaScript) served by
 | `index.html` | The whole page: hero, about, experience, projects, skills, contact |
 | `assets/site.css` | All styles |
 | `assets/site.js` | Mobile menu, scroll reveal, active nav link, project filters |
+| `assets/scene.js` | The background: a brain drawn from points that opens into a network of thoughts as the page scrolls. Has a pause button, and stays still for visitors who ask for reduced motion |
+| `assets/vendor/` | three.js 0.170.0 (MIT licence, included), served from this site so no outside script is loaded |
 | `assets/Saket_Kukatkar_Resume.pdf` | Résumé behind the "Resume" buttons |
 | `assets/og.png` | Preview image shown when the link is shared |
 | `404.html`, `assets/404.css` | Page shown for a wrong address |
