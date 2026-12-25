@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=d2c4723541">
+<link rel="stylesheet" href="assets/site.css?v=666b801e36">
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -174,9 +174,7 @@
   <div class="wrap">
     <span class="eyebrow rv">Projects</span>
     <h2 id="proj-h" class="rv">Things I have built</h2>
-    <p class="lede rv">42 open-source projects on GitHub plus earlier work, mostly Python: systems and reliability, LLM evaluation, security, data and product analytics, and practical tools. Every number below comes from a real run described in that project's README.</p>
-    <div class="filters rv" role="group" aria-label="Filter projects"><button type="button" class="fchip" data-f="all" aria-pressed="true">All</button><button type="button" class="fchip" data-f="perf" aria-pressed="false">Systems &amp; reliability</button><button type="button" class="fchip" data-f="llm" aria-pressed="false">LLM reliability</button><button type="button" class="fchip" data-f="sec" aria-pressed="false">Security &amp; privacy</button><button type="button" class="fchip" data-f="tools" aria-pressed="false">Practical tools</button><button type="button" class="fchip" data-f="data" aria-pressed="false">Data &amp; product</button><button type="button" class="fchip" data-f="early" aria-pressed="false">Earlier work</button></div>
-    <p class="fcount" id="fcount" aria-live="polite"></p>
+    <p class="lede rv">Five of the projects I am proudest of, all written from scratch in Python. Every number below comes from a real run described in that project's README. There are 42 open-source projects on my GitHub in all.</p>
     <div class="pgrid" id="pgrid">
       <article class="pcard feat" data-cat="perf">
         <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></div><span>Systems &amp; reliability</span></div>
@@ -184,13 +182,6 @@
         <div class="stack">Python · asyncio · Raft · TCP transport · no dependencies</div>
         <p>A replicated key-value store built on the Raft consensus algorithm from the paper, with a deterministic fault simulator and a linearizability checker written from scratch that proves every test run gave correct answers.</p>
         <p class="proof"><span>Result</span>Ran 2,000 random fault scenarios (about 400,000 operations, 132,922 injected crashes, partitions and lost messages) with 0 correctness violations, while the same checker caught 4 deliberately planted bugs. Real 3-node cluster: 5,528 writes/s; new leader elected in 273 ms (median) after a kill.</p><a class="clink" href="https://github.com/IamSaketKukatkar/raftkv" target="_blank" rel="noopener noreferrer" aria-label="raftkv source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard feat" data-cat="perf">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></div><span>Systems &amp; reliability</span></div>
-        <h3>lsmdb</h3>
-        <div class="stack">Python · LSM-tree · write-ahead log · Bloom filters · no dependencies</div>
-        <p>A key-value storage engine in the style of LevelDB and Bigtable, written from scratch: write-ahead log, sorted table files, Bloom filters, leveled compaction and crash recovery.</p>
-        <p class="proof"><span>Result</span>Survived 59,550 simulated power cuts across 20,000 scenarios with 0 acknowledged writes lost, and the same harness caught 4 deliberately planted bugs. Compared against a plain dictionary over 4,000,000 operations with 0 mismatches. Bloom filter false positives measured at 0.813% against 0.819% in theory.</p><a class="clink" href="https://github.com/IamSaketKukatkar/lsmdb" target="_blank" rel="noopener noreferrer" aria-label="lsmdb source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </article>
       <article class="pcard feat" data-cat="perf">
         <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></div><span>Systems &amp; reliability</span></div>
@@ -208,24 +199,10 @@
       </article>
       <article class="pcard feat" data-cat="perf">
         <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></div><span>Systems &amp; reliability</span></div>
-        <h3>mergedoc</h3>
-        <div class="stack">Python · CRDT · FugueMax · delta sync · no dependencies</div>
-        <p>The data structures behind Google-Docs-style collaboration: collaborative text, maps, sets and counters that merge without conflicts, plus a simulator that scrambles the network to prove every copy ends up identical.</p>
-        <p class="proof"><span>Result</span>Replayed a real 259,778-keystroke editing trace and matched the reference result. 20,000 simulated runs with reordered, duplicated and delayed messages finished with 0 failures, and the simulator caught 9 of 9 deliberately planted bugs.</p><a class="clink" href="https://github.com/IamSaketKukatkar/mergedoc" target="_blank" rel="noopener noreferrer" aria-label="mergedoc source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard feat" data-cat="perf">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></div><span>Systems &amp; reliability</span></div>
         <h3>findex</h3>
         <div class="stack">Python · inverted index · BM25 · MaxScore · no dependencies</div>
         <p>A full-text search engine written from scratch: positional inverted index, BM25 ranking, phrases, boolean and prefix queries, spelling suggestions and a fast top-k mode.</p>
         <p class="proof"><span>Result</span>Search quality within 0.003 of the Anserini research baseline on two public benchmarks (nDCG@10 of 0.6759 against 0.6789 on SciFact). The fast top-k mode matched the exact mode on 23,514 real queries with 0 mismatches. Indexed 286,868 Wikipedia articles.</p><a class="clink" href="https://github.com/IamSaketKukatkar/findex" target="_blank" rel="noopener noreferrer" aria-label="findex source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard feat" data-cat="perf">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></div><span>Systems &amp; reliability</span></div>
-        <h3>emberlang</h3>
-        <div class="stack">Python · compiler · bytecode VM · garbage collector · no dependencies</div>
-        <p>A small programming language of its own design with a bytecode compiler, a stack virtual machine, closures, classes and a hand-written mark-and-sweep garbage collector, checked against a second interpreter.</p>
-        <p class="proof"><span>Result</span>30,000 random programs run across 8 engine configurations (240,000 runs) with 0 mismatches, 80,000 fuzzed inputs with 0 crashes, and all 10 deliberately planted bugs caught. The README states plainly that it is far slower than CPython and explains why.</p><a class="clink" href="https://github.com/IamSaketKukatkar/emberlang" target="_blank" rel="noopener noreferrer" aria-label="emberlang source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </article>
       <article class="pcard feat" data-cat="llm">
         <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></div><span>Systems &amp; reliability</span></div>
@@ -234,266 +211,8 @@
         <p>A statistics toolkit that answers whether one language model is really better than another on a benchmark or whether the gap is noise, with confidence intervals, paired tests, rater agreement and a plain-English verdict.</p>
         <p class="proof"><span>Result</span>On HELM Lite (31 models, 403,651 per-question scores), 244 of 300 pairs of leaderboard neighbours (81%) cannot be told apart statistically. 21,943 of 21,943 computed values match SciPy, statsmodels and scikit-learn.</p><a class="clink" href="https://github.com/IamSaketKukatkar/evalstats" target="_blank" rel="noopener noreferrer" aria-label="evalstats source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </article>
-      <article class="pcard feat" data-cat="perf">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></div><span>Systems &amp; reliability</span></div>
-        <h3>sqlmini</h3>
-        <div class="stack">Python · SQL parser · query optimizer · B-tree index · no dependencies</div>
-        <p>A small SQL engine written from scratch (parser, rule-based optimizer, hash joins, grouping, indexes) whose answers are checked against SQLite on random queries.</p>
-        <p class="proof"><span>Result</span>1,078,596 random queries gave the same result as SQLite with 0 mismatches, and the fuzzer caught 4 planted bugs. On real OpenFlights data, the optimizer turns a three-table join from 571 s into 47 ms; SQLite is still up to 72 times faster.</p><a class="clink" href="https://github.com/IamSaketKukatkar/sqlmini" target="_blank" rel="noopener noreferrer" aria-label="sqlmini source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard feat" data-cat="perf">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></div><span>Systems &amp; reliability</span></div>
-        <h3>gitlite</h3>
-        <div class="stack">Python · Git object store · packfiles · Myers diff · three-way merge</div>
-        <p>Git&#x27;s storage layer and core commands written from scratch, byte-compatible with real Git, with defences against eight published Git security bugs.</p>
-        <p class="proof"><span>Result</span>Re-hashed all 81,145 objects of four real repositories with 0 mismatches; log, ls-tree and diff were identical to git for 17,390 commits. On Git&#x27;s own source, 427,037 objects verified. Random histories built by both tools produced 5,343 identical commit ids (git rename detection off).</p><a class="clink" href="https://github.com/IamSaketKukatkar/gitlite" target="_blank" rel="noopener noreferrer" aria-label="gitlite source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard feat" data-cat="sec">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><span>Security &amp; privacy</span></div>
-        <h3>sigtrace</h3>
-        <div class="stack">Python · HAR analysis · HMAC and encoding detection · no dependencies</div>
-        <p>A request-signature analyser for APIs you own or are authorised to test: given several captures of one call, it finds which fields change, peels the encodings, works out how a signature is built, and writes a replay script.</p>
-        <p class="proof"><span>Result</span>Against its built-in practice lab: 100% recovery on the XOR, HMAC and chained-nonce schemes, 90% on the base64 scheme, and 0% false answers on a truly random control. Parsed 14 of 14 real public HAR files (564 requests) at 55 MB/s.</p><a class="clink" href="https://github.com/IamSaketKukatkar/sigtrace" target="_blank" rel="noopener noreferrer" aria-label="sigtrace source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard feat" data-cat="perf">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14 16 9"/><path d="M4 18a9 9 0 1 1 16 0"/></svg></div><span>Systems &amp; reliability</span></div>
-        <h3>PerfGate</h3>
-        <div class="stack">Python · statistics · Windows Job Objects · GitHub Actions</div>
-        <p>Tells you whether a change really made a program slower, faster or bigger, or whether the difference is just noise.</p>
-        <p class="proof"><span>Result</span>Found and fixed a real slow start-up in Retrace: 658 ms → 156 ms and 132 MB → 50 MB, now checked on every change. 0 false alarms in 40 same-program comparisons.</p><a class="clink" href="https://github.com/IamSaketKukatkar/perfgate" target="_blank" rel="noopener noreferrer" aria-label="PerfGate source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard feat" data-cat="llm">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div><span>LLM reliability</span></div>
-        <h3>Retrace</h3>
-        <div class="stack">Python · FastAPI · scikit-learn</div>
-        <p>Finds out why a RAG chatbot gave a wrong answer: traces each question through chunking, retrieval, ranking and generation and names the failing stage.</p>
-        <p class="proof"><span>Result</span>Every question gets a cause with evidence you can inspect, so tuning becomes a measured experiment instead of guesswork.</p><a class="clink" href="https://github.com/IamSaketKukatkar/retrace" target="_blank" rel="noopener noreferrer" aria-label="Retrace source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard feat" data-cat="sec">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><span>Security &amp; privacy</span></div>
-        <h3>Veil</h3>
-        <div class="stack">Python · FastAPI · cryptography</div>
-        <p>Keeps Indian personal data (Aadhaar, PAN, UPI, GSTIN, phone) out of LLM prompts with checksum-validated detection and reversible pseudonymisation.</p>
-        <p class="proof"><span>Result</span>On its labelled test set, 3.9% of personal values leaked past Veil versus 21.1% for a plain regex filter.</p><a class="clink" href="https://github.com/IamSaketKukatkar/veil" target="_blank" rel="noopener noreferrer" aria-label="Veil source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard feat" data-cat="perf">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div><span>Systems &amp; reliability</span></div>
-        <h3>flakehunt</h3>
-        <div class="stack">Python · GitHub Actions API · JUnit XML · no dependencies</div>
-        <p>Finds flaky tests and CI jobs, meaning ones that fail and then pass on the same code, using the same definition Microsoft published for its own system.</p>
-        <p class="proof"><span>Result</span>On pytest&#x27;s own CI (400 runs, 12,236 job results) it found 4 flaky jobs and 10.4 wasted CI minutes; on urllib3, 3 flaky jobs. Both checked by hand against the GitHub API.</p><a class="clink" href="https://github.com/IamSaketKukatkar/flakehunt" target="_blank" rel="noopener noreferrer" aria-label="flakehunt source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard feat" data-cat="perf">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l1.5 1.5M16 2l-1.5 1.5"/><rect x="7" y="6" width="10" height="14" rx="5"/><path d="M2 12h5M17 12h5M3 20l4-3M21 20l-4-3M3 5l4 3M21 5l-4 3"/></svg></div><span>Systems &amp; reliability</span></div>
-        <h3>crashbucket</h3>
-        <div class="stack">Python · stack-trace parsers for Python, Java, .NET and JavaScript · no dependencies</div>
-        <p>Groups crash reports into buckets by a stable stack-trace signature, the same idea as a Windows Error Reporting bucket ID, so the biggest bug gets fixed first.</p>
-        <p class="proof"><span>Result</span>On 400 real pip issues it found 424 crash traces and grouped them into 315 buckets; the largest holds 18 issues of one bug filed under different titles over 21 months. 17 of 24 known duplicate pairs landed in the same bucket.</p><a class="clink" href="https://github.com/IamSaketKukatkar/crashbucket" target="_blank" rel="noopener noreferrer" aria-label="crashbucket source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard feat" data-cat="perf">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></div><span>Systems &amp; reliability</span></div>
-        <h3>logsift</h3>
-        <div class="stack">Python · Drain algorithm written from scratch · no dependencies</div>
-        <p>Turns a log into message templates, then shows which messages are new, gone or more frequent in a failing run compared with a good one.</p>
-        <p class="proof"><span>Result</span>On PerfGate&#x27;s real failed CI run the 7 top-ranked new lines were exactly the failing test. 0.818 grouping accuracy across 16 public Loghub datasets at one setting; 1 million lines in 35 s.</p><a class="clink" href="https://github.com/IamSaketKukatkar/logsift" target="_blank" rel="noopener noreferrer" aria-label="logsift source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard feat" data-cat="sec">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div><span>Security &amp; privacy</span></div>
-        <h3>lockguard</h3>
-        <div class="stack">Python · OSV.dev · PyPI · SARIF output · no dependencies</div>
-        <p>Checks Python dependencies for known vulnerabilities, look-alike package names, and yanked or brand-new packages, and reports into GitHub&#x27;s code-scanning tab.</p>
-        <p class="proof"><span>Result</span>Found 80 findings in Flask 2.0.0&#x27;s real dev requirements (2 critical, 22 high), and found that the minimum versions in four of my own projects still allowed vulnerable releases.</p><a class="clink" href="https://github.com/IamSaketKukatkar/lockguard" target="_blank" rel="noopener noreferrer" aria-label="lockguard source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="perf">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></div><span>Systems &amp; reliability</span></div>
-        <h3>durableq</h3>
-        <div class="stack">Python · SQLite (WAL) · multiprocessing · no dependencies</div>
-        <p>A durable job queue with at-least-once delivery, leases, retries, a dead-letter queue and fencing tokens, tested by killing and freezing real worker processes.</p>
-        <a class="clink" href="https://github.com/IamSaketKukatkar/durableq" target="_blank" rel="noopener noreferrer" aria-label="durableq source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="perf">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></div><span>Systems &amp; reliability</span></div>
-        <h3>cachesim</h3>
-        <div class="stack">Python · ARC · S3-FIFO · SIEVE · W-TinyLFU · no dependencies</div>
-        <p>Eleven cache eviction policies written from their papers and compared on real production traces; reproduces the hit-ratio tables of the original ARC paper to within 0.02 points.</p>
-        <a class="clink" href="https://github.com/IamSaketKukatkar/cachesim" target="_blank" rel="noopener noreferrer" aria-label="cachesim source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="perf">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></div><span>Systems &amp; reliability</span></div>
-        <h3>latencylab</h3>
-        <div class="stack">Python · asyncio · HDR histogram · DDSketch · no dependencies</div>
-        <p>A loopback-first HTTP load generator that measures tail latency correctly and shows by how much the usual closed-loop method under-reports p99.</p>
-        <a class="clink" href="https://github.com/IamSaketKukatkar/latencylab" target="_blank" rel="noopener noreferrer" aria-label="latencylab source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="perf">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></div><span>Systems &amp; reliability</span></div>
-        <h3>sampleprof</h3>
-        <div class="stack">Python · sampling profiler · flame graphs · no dependencies</div>
-        <p>A low-overhead sampling CPU profiler with interactive flame graphs and a statistical view of what got slower between two runs.</p>
-        <a class="clink" href="https://github.com/IamSaketKukatkar/sampleprof" target="_blank" rel="noopener noreferrer" aria-label="sampleprof source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="perf">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="6" rx="2"/><rect x="2" y="15" width="20" height="6" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></div><span>Systems &amp; reliability</span></div>
-        <h3>lockorder</h3>
-        <div class="stack">Python · threading · lock-order graph · pytest plugin</div>
-        <p>Finds potential deadlocks from one normal test run by recording the order in which threads take locks, the idea behind the Linux kernel&#x27;s lockdep.</p>
-        <a class="clink" href="https://github.com/IamSaketKukatkar/lockorder" target="_blank" rel="noopener noreferrer" aria-label="lockorder source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="sec">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><span>Security &amp; privacy</span></div>
-        <h3>redoscan</h3>
-        <div class="stack">Python · regex parser · NFA ambiguity analysis · SARIF</div>
-        <p>Finds regular expressions that can freeze a program on crafted input, and confirms each finding by timing a generated attack string in a sandbox.</p>
-        <a class="clink" href="https://github.com/IamSaketKukatkar/redoscan" target="_blank" rel="noopener noreferrer" aria-label="redoscan source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="tools">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></div><span>Practical tools</span></div>
-        <h3>breakcheck</h3>
-        <div class="stack">Python · ast · PEP 440 · SARIF · no dependencies</div>
-        <p>Compares two versions of a Python library without running them and lists every public API change that can break callers, then checks the version bump against semantic versioning.</p>
-        <a class="clink" href="https://github.com/IamSaketKukatkar/breakcheck" target="_blank" rel="noopener noreferrer" aria-label="breakcheck source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="tools">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></div><span>Practical tools</span></div>
-        <h3>specprobe</h3>
-        <div class="stack">Python · OpenAPI 3 · JSON Schema · property-based testing</div>
-        <p>Generates hundreds of valid and invalid API requests from an OpenAPI description, checks every response against the contract, and shrinks each failure to a one-line curl command.</p>
-        <a class="clink" href="https://github.com/IamSaketKukatkar/specprobe" target="_blank" rel="noopener noreferrer" aria-label="specprobe source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="data">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><span>Data &amp; product</span></div>
-        <h3>rowcheck</h3>
-        <div class="stack">Python · SQL · SQLite · HyperLogLog</div>
-        <p>Data quality checks for CSV files and SQLite databases: profiling, rules that compile to SQL, and drift between two snapshots, run on millions of real NYC taxi and collision records.</p>
-        <a class="clink" href="https://github.com/IamSaketKukatkar/rowcheck" target="_blank" rel="noopener noreferrer" aria-label="rowcheck source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="data">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><span>Data &amp; product</span></div>
-        <h3>abkit</h3>
-        <div class="stack">Python · SQL · A/B test statistics · no dependencies</div>
-        <p>Turns a raw event log into a plain-English ship or do-not-ship decision, with guards against peeking, broken traffic splits and multiple comparisons, plus funnels and retention.</p>
-        <a class="clink" href="https://github.com/IamSaketKukatkar/abkit" target="_blank" rel="noopener noreferrer" aria-label="abkit source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="data">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><span>Data &amp; product</span></div>
-        <h3>staffplan</h3>
-        <div class="stack">Python · Erlang C · discrete-event simulation · forecasting</div>
-        <p>Works out how many people a queue-based operations team needs each hour to hit its service target, and the cheapest shift roster that covers it, tested on real NYC 311 data.</p>
-        <a class="clink" href="https://github.com/IamSaketKukatkar/staffplan" target="_blank" rel="noopener noreferrer" aria-label="staffplan source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="tools">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></div><span>Practical tools</span></div>
-        <h3>Painpoint</h3>
-        <div class="stack">Python · Hacker News + Stack Exchange APIs · no dependencies</div>
-        <p>Finds the problems people keep complaining about for a topic, groups them, and ranks them with a link back to every source post.</p>
-        <a class="clink" href="https://github.com/IamSaketKukatkar/painpoint" target="_blank" rel="noopener noreferrer" aria-label="Painpoint source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="llm">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><span>LLM reliability</span></div>
-        <h3>Receipts</h3>
-        <div class="stack">Python · FastAPI · httpx</div>
-        <p>Audits AI-written answers: checks every claim against Wikipedia and every reference against Crossref and OpenAlex.</p>
-        <a class="clink" href="https://github.com/IamSaketKukatkar/receipts" target="_blank" rel="noopener noreferrer" aria-label="Receipts source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="llm">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg></div><span>LLM reliability</span></div>
-        <h3>Phantom Cite</h3>
-        <div class="stack">Python · FastAPI · Crossref · OpenAlex</div>
-        <p>Catches made-up references by checking every citation in a bibliography against Crossref and OpenAlex.</p>
-        <a class="clink" href="https://github.com/IamSaketKukatkar/phantom-cite" target="_blank" rel="noopener noreferrer" aria-label="Phantom Cite source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="sec">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><span>Security &amp; privacy</span></div>
-        <h3>Hidden Prompt</h3>
-        <div class="stack">Python · FastAPI · PyMuPDF</div>
-        <p>Scans PDFs, Word files, web pages and text for hidden prompt injection before they reach an AI model.</p>
-        <a class="clink" href="https://github.com/IamSaketKukatkar/hidden-prompt" target="_blank" rel="noopener noreferrer" aria-label="Hidden Prompt source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="llm">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><span>LLM reliability</span></div>
-        <h3>Pareto</h3>
-        <div class="stack">Python · FastAPI · NumPy</div>
-        <p>Finds the cheapest LLM that is still good enough on your own prompts, with bootstrap confidence intervals and a Pareto frontier.</p>
-        <a class="clink" href="https://github.com/IamSaketKukatkar/pareto" target="_blank" rel="noopener noreferrer" aria-label="Pareto source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="llm">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><span>LLM reliability</span></div>
-        <h3>LLM Eval Harness</h3>
-        <div class="stack">Python · SQLite · web dashboard</div>
-        <p>Rubric scoring with an LLM judge, inter-rater agreement (Cohen, Fleiss, Krippendorff), rater drift and judge-vs-human disagreement.</p>
-        <a class="clink" href="https://github.com/IamSaketKukatkar/llm-eval-harness" target="_blank" rel="noopener noreferrer" aria-label="LLM Eval Harness source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="llm">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></div><span>LLM reliability</span></div>
-        <h3>Annotation QA Kit</h3>
-        <div class="stack">Python · SQL</div>
-        <p>Quality control for human annotation labels: gold accuracy, agreement scores, disagreement hotspots, drift and a re-review queue.</p>
-        <a class="clink" href="https://github.com/IamSaketKukatkar/annotation-qa-kit" target="_blank" rel="noopener noreferrer" aria-label="Annotation QA Kit source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="tools">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg></div><span>Practical tools</span></div>
-        <h3>Recall</h3>
-        <div class="stack">Python · FastAPI</div>
-        <p>Turns notes into practice questions that cite the exact source sentence, drops unsupported ones, and schedules review with SM-2.</p>
-        <a class="clink" href="https://github.com/IamSaketKukatkar/recall" target="_blank" rel="noopener noreferrer" aria-label="Recall source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="tools">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><span>Practical tools</span></div>
-        <h3>Groundwork</h3>
-        <div class="stack">Python · FastAPI</div>
-        <p>Grounded support replies for small shops: every sentence cites the FAQ or order data, and risky messages go to a human. English + Hinglish.</p>
-        <a class="clink" href="https://github.com/IamSaketKukatkar/groundwork" target="_blank" rel="noopener noreferrer" aria-label="Groundwork source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="tools">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><span>Practical tools</span></div>
-        <h3>Ledgerly</h3>
-        <div class="stack">Python · FastAPI · pdfplumber</div>
-        <p>Extracts and validates Indian GST invoices: GSTIN checksum, CGST/SGST vs IGST, totals and duplicates, with CSV/XLSX export.</p>
-        <a class="clink" href="https://github.com/IamSaketKukatkar/ledgerly" target="_blank" rel="noopener noreferrer" aria-label="Ledgerly source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="tools">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><span>Practical tools</span></div>
-        <h3>ResumeLens</h3>
-        <div class="stack">Python · FastAPI</div>
-        <p>Checks a résumé against a job description and suggests bullet rewrites that are never allowed to invent numbers.</p>
-        <a class="clink" href="https://github.com/IamSaketKukatkar/resumelens" target="_blank" rel="noopener noreferrer" aria-label="ResumeLens source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="tools">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><span>Practical tools</span></div>
-        <h3>Job Market ETL</h3>
-        <div class="stack">Python · SQL · GitHub Actions</div>
-        <p>Collects job postings from public APIs into SQLite, scores them against a skills profile and sends a daily digest.</p>
-        <a class="clink" href="https://github.com/IamSaketKukatkar/job-market-etl" target="_blank" rel="noopener noreferrer" aria-label="Job Market ETL source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="sec">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div><span>Security &amp; privacy</span></div>
-        <h3>SpyAudit</h3>
-        <div class="stack">Python · Flask · Proxies</div>
-        <p>A website privacy and threat scanner that surfaces trackers, fingerprinting attempts and malware signals, with a 0–100 privacy score.</p>
-        <a class="clink" href="https://github.com/IamSaketKukatkar/SpyAudit" target="_blank" rel="noopener noreferrer" aria-label="SpyAudit source code on GitHub (opens in a new tab)">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </article>
-      <article class="pcard" data-cat="early">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div><span>Earlier work</span></div>
-        <h3>Moodspace Health</h3>
-        <div class="stack">Python · React.js · Hugging Face Transformers</div>
-        <p>A full-stack wellness app that classifies mood from a short set of questions and gives tips for it.</p>
-        
-      </article>
-      <article class="pcard" data-cat="early">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><span>Earlier work</span></div>
-        <h3>Cross Chatting Platform</h3>
-        <div class="stack">Python · WebSockets · Requests</div>
-        <p>A real-time chat platform where users on different devices message each other instantly over WebSockets.</p>
-        
-      </article>
-      <article class="pcard" data-cat="early">
-        <div class="card-top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8a3 3 0 0 0 3 3v7M4 3v5a3 3 0 0 0 3 3M10 3v5M17 21V3c-2 1-3.5 4-3.5 8 0 2 1 3 3.5 3"/></svg></div><span>Earlier work</span></div>
-        <h3>Restaurant &amp; Food Recommenders</h3>
-        <div class="stack">Machine learning · Cognifyz internship, 2024</div>
-        <p>Two recommendation systems that suggest restaurants and dishes from user preferences.</p>
-        
-      </article>
     </div>
+    <p class="more rv"><a class="btn" href="https://github.com/IamSaketKukatkar?tab=repositories" target="_blank" rel="noopener noreferrer" aria-label="See all projects on GitHub (opens in a new tab)">See all projects on GitHub ↗</a></p>
   </div>
 </section>
 
@@ -542,6 +261,6 @@
 </footer>
 
 <script type="module" src="assets/scene.js?v=73dcb93279"></script>
-<script src="assets/site.js?v=ff76234914" defer></script>
+<script src="assets/site.js?v=64c37eb2e0" defer></script>
 </body>
 </html>

@@ -206,6 +206,7 @@ footer nav{display:flex;gap:18px}
 .pcard p{margin:0;color:var(--text-secondary)}
 .pcard .clink{margin-top:auto;padding-top:6px}
 .pcard[hidden],.pcard.feat[hidden]{display:none !important}
+.more{margin-top:28px;text-align:center}
 .pcard.feat{grid-column:span 3;display:grid;grid-template-columns:1.1fr 1fr;column-gap:32px;align-items:start;border-color:transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,conic-gradient(from var(--ang,0deg),#5B6190,#A5B4FC,#6EE7B7,#5B6190) border-box;border:1px solid transparent;animation:spin 8s linear infinite}
 .pcard.feat > *{grid-column:1}
 .pcard.feat .proof{grid-column:2;grid-row:1 / span 5;align-self:stretch}

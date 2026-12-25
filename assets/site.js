@@ -34,15 +34,4 @@
     }), { rootMargin: '-45% 0px -50% 0px' });
     $$('main section[id]').forEach(s => so.observe(s));
   }
-
-  // Project filters
-  const chips = $$('.fchip'), cards = $$('.pcard'), count = $('#fcount');
-  const applyFilter = f => {
-    let shown = 0;
-    cards.forEach(c => { const on = f === 'all' || c.dataset.cat === f; c.hidden = !on; if (on) shown++; });
-    chips.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
-    count.textContent = shown + (shown === 1 ? ' project' : ' projects');
-  };
-  chips.forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.f)));
-  applyFilter('all');
 })();
